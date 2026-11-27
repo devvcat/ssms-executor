@@ -35,17 +35,20 @@ Source: "SSMSExecutor.pkgdef"; DestDir: "{code:GetOutputDir|2014}"; Check: CanIn
 Source: "SSMSExecutor.pkgdef"; DestDir: "{code:GetOutputDir|2016}"; Check: CanInstall(2016);
 Source: "SSMSExecutor.pkgdef"; DestDir: "{code:GetOutputDir|2017}"; Check: CanInstall(2017);
 Source: "SSMSExecutor.pkgdef"; DestDir: "{code:GetOutputDir|2019}"; Check: CanInstall(2019);
+Source: "SSMSExecutor.pkgdef"; DestDir: "{code:GetOutputDir|20}"; Check: CanInstall(20);
 
 Source: "extension.vsixmanifest"; DestDir: "{code:GetOutputDir|2014}"; Check: CanInstall(2014);
 Source: "extension.vsixmanifest"; DestDir: "{code:GetOutputDir|2016}"; Check: CanInstall(2016);
 Source: "extension.vsixmanifest"; DestDir: "{code:GetOutputDir|2017}"; Check: CanInstall(2017);
 Source: "extension.vsixmanifest"; DestDir: "{code:GetOutputDir|2019}"; Check: CanInstall(2019);
+Source: "extension.vsixmanifest"; DestDir: "{code:GetOutputDir|20}"; Check: CanInstall(20);
 
 [Ini]
 Filename: "{code:GetOutputDir|2014}\SSMSExecutor.pkgdef"; Check: CanInstall(2014); Section: "$RootKey$\Packages\{#SsmsPackageGuid}"; Key: """CodeBase"""; String: """{app}\SSMSExecutor.dll""";
 Filename: "{code:GetOutputDir|2016}\SSMSExecutor.pkgdef"; Check: CanInstall(2016); Section: "$RootKey$\Packages\{#SsmsPackageGuid}"; Key: """CodeBase"""; String: """{app}\SSMSExecutor.dll""";
 Filename: "{code:GetOutputDir|2017}\SSMSExecutor.pkgdef"; Check: CanInstall(2017); Section: "$RootKey$\Packages\{#SsmsPackageGuid}"; Key: """CodeBase"""; String: """{app}\SSMSExecutor.dll""";
 Filename: "{code:GetOutputDir|2019}\SSMSExecutor.pkgdef"; Check: CanInstall(2019); Section: "$RootKey$\Packages\{#SsmsPackageGuid}"; Key: """CodeBase"""; String: """{app}\SSMSExecutor.dll""";
+Filename: "{code:GetOutputDir|20}\SSMSExecutor.pkgdef"; Check: CanInstall(20); Section: "$RootKey$\Packages\{#SsmsPackageGuid}"; Key: """CodeBase"""; String: """{app}\SSMSExecutor.dll""";
 
 [Registry]
 Root: HKCU; Subkey: "{code:GetRegistryKey|2014}"; ValueType: dword; ValueName: "SkipLoading"; ValueData: 1; Check: CanInstall(2014);
@@ -54,6 +57,7 @@ Root: HKCU; Subkey: "{code:GetRegistryKey|2017}"; ValueType: dword; ValueName: "
 
 [Code]
 const
+  SSMS_20 = 20;
   SSMS_2019 = 2019;
   SSMS_2017 = 2017;
   SSMS_2016 = 2016;
@@ -84,7 +88,8 @@ begin
   if Version = SSMS_2014 then Result:= '12.0'
   else if Version = SSMS_2016 then Result:= '13.0'
   else if Version = SSMS_2017 then Result:= '14.0'
-  else if Version = SSMS_2019 then Result:= '18.0_IsoShell';
+  else if Version = SSMS_2019 then Result:= '18.0_IsoShell'
+  else if Version = SSMS_20 then Result:= '20.0_IsoShell';
 end;
 
 function GetSsmsInstallDir(const InternalVersion: String; var InstallDir: String): Boolean;
@@ -97,7 +102,7 @@ begin
 
   if RegQueryStringValue(HKEY_CURRENT_USER, SubKeyName, 'InstallDir', InstallDir) then
   begin
-    if (InternalVersion = '18.0_IsoShell') then
+    if (InternalVersion = '18.0_IsoShell') or (InternalVersion = '20.0_IsoShell') then
     begin
       InstallDir := InstallDir + '\Common7\IDE';
     end;
@@ -181,7 +186,8 @@ begin
     SSMS_2014,
     SSMS_2016,
     SSMS_2017,
-	SSMS_2019
+    SSMS_2019,
+    SSMS_20
   ];
 
   // Loop through all supported SSMS versions
