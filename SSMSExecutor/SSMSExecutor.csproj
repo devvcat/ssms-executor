@@ -1,5 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Register these before the SDK imports: VSCT.exe requires a 32-bit task host. -->
+  <UsingTask TaskName="VSCTCompiler" AssemblyFile="$(MSBuildThisFileDirectory)..\packages\Microsoft.VSSDK.BuildTools.15.0.26201\tools\VSSDK\Microsoft.VsSDK.Build.Tasks.dll" Architecture="x86" Override="true" Condition="'$(VisualStudioVersion)' != '14.0'" />
+  <UsingTask TaskName="CtoResourceMerger" AssemblyFile="$(MSBuildThisFileDirectory)..\packages\Microsoft.VSSDK.BuildTools.15.0.26201\tools\VSSDK\Microsoft.VsSDK.Build.Tasks.dll" Architecture="x86" Override="true" Condition="'$(VisualStudioVersion)' != '14.0'" />
   <Import Project="..\packages\Microsoft.VSSDK.BuildTools.15.0.26201\build\Microsoft.VSSDK.BuildTools.props" Condition="Exists('..\packages\Microsoft.VSSDK.BuildTools.15.0.26201\build\Microsoft.VSSDK.BuildTools.props')  And '$(VisualStudioVersion)' != '14.0'" />
   <Import Project="..\packages\Microsoft.VisualStudio.Sdk.BuildTasks.14.0.14.0.23-pre\build\Microsoft.VisualStudio.Sdk.BuildTasks.14.0.props" Condition="Exists('..\packages\Microsoft.VisualStudio.Sdk.BuildTasks.14.0.14.0.23-pre\build\Microsoft.VisualStudio.Sdk.BuildTasks.14.0.props')  And '$(VisualStudioVersion)' == '14.0'" />
   <PropertyGroup>
@@ -54,7 +57,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Devvcat.SSMS</RootNamespace>
     <AssemblyName>SSMSExecutor</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <GeneratePkgDefFile>true</GeneratePkgDefFile>
     <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
     <IncludeDebugSymbolsInVSIXContainer>true</IncludeDebugSymbolsInVSIXContainer>
@@ -82,6 +85,10 @@
     <DefineConstants>TRACE;SSMS</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(VisualStudioVersion)' &gt;= '17.0'">
+    <DeployExtension>false</DeployExtension>
+    <CopyVsixExtensionFiles>false</CopyVsixExtensionFiles>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="ExecuteCommand.cs" />

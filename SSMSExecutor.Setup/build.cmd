@@ -2,11 +2,11 @@
 setlocal
 
 set APP_VERSION=2.0.3-alpha
-set VS_VERSION=2017
+set VS_VERSION=18
 set VS_PRODUCT=Community
-set VS_DEVCMD=C:\Program Files (x86)\Microsoft Visual Studio\%VS_VERSION%\%VS_PRODUCT%\Common7\Tools
+set VS_DEVCMD=C:\Program Files\Microsoft Visual Studio\%VS_VERSION%\%VS_PRODUCT%\Common7\Tools
 set OUT_DIR=%CD%\Temp\SSMSExecutor
-set INNO_COMPILER_DIR=C:\Program Files (x86)\Inno Setup 5
+set INNO_COMPILER_DIR=%USERPROFILE%\AppData\Local\Programs\Inno Setup 7
 set ZIP_DIR=C:\Program Files\7-Zip
 
 set PATH=%PATH%;%ZIP_DIR%
