@@ -193,6 +193,11 @@ namespace Devvcat.SSMS
             document.DTE.ExecuteCommand(CMD_QUERY_EXECUTE);
         }
 
+        private void Parse()
+        {
+            document.DTE.ExecuteCommand(CMD_QUERY_PARSE);
+        }
+
         private bool CanExecute()
         {
             try
@@ -256,7 +261,7 @@ namespace Devvcat.SSMS
                 {
                     // there are syntax errors
                     // parse only, to show the errors without running anything
-                    document.DTE.ExecuteCommand(CMD_QUERY_PARSE);
+                    Parse();
                 }
             }
         }
