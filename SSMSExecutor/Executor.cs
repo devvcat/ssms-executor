@@ -10,6 +10,7 @@ namespace Devvcat.SSMS
     sealed class Executor
     {
         public readonly string CMD_QUERY_EXECUTE = "Query.Execute";
+        public readonly string CMD_QUERY_PARSE = "Query.Parse";
 
         private Document document;
 
@@ -192,6 +193,11 @@ namespace Devvcat.SSMS
             document.DTE.ExecuteCommand(CMD_QUERY_EXECUTE);
         }
 
+        private void Parse()
+        {
+            document.DTE.ExecuteCommand(CMD_QUERY_PARSE);
+        }
+
         private bool CanExecute()
         {
             try
@@ -254,8 +260,8 @@ namespace Devvcat.SSMS
                 else
                 {
                     // there are syntax errors
-                    // execute anyway to show the errors
-                    Exec();
+                    // parse only, to show the errors without running anything
+                    Parse();
                 }
             }
         }
